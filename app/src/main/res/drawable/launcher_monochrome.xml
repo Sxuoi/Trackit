@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- The rear notes stop 2dp short of the next note, including around its lower corner. -->
+    <group android:pivotX="54" android:pivotY="78" android:rotation="-30">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M42.5,36.5A3.5,3.5 0,0 1,46 33H62A3.5,3.5 0,0 1,64.02 33.64L46.56,63.89A5.5,5.5 0,0 0,48.57 71.4L51.34,73H46A3.5,3.5 0,0 1,42.5 69.5Z" />
+    </group>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42.5,36.5A3.5,3.5 0,0 1,46 33H62A3.5,3.5 0,0 1,64.02 33.64L46.56,63.89A5.5,5.5 0,0 0,48.57 71.4L51.34,73H46A3.5,3.5 0,0 1,42.5 69.5Z" />
+    <group android:translateX="66.5" android:translateY="56.35" android:rotation="-60">
+        <!-- Cut the elliptical lines out of the front note so they survive launcher tinting. -->
+        <clip-path
+            android:pathData="M-21,-12H21V12H-21ZM-16.401,2.843a11.75,8.75 -14,0 0,22.802 -5.686a11.75,8.75 -14,0 0,-22.802 5.686ZM-14.946,2.48a10.25,7.25 -14,0 1,19.892 -4.96a10.25,7.25 -14,0 1,-19.892 4.96Z" />
+        <clip-path
+            android:pathData="M-21,-12H21V12H-21ZM-6.401,2.843a11.75,8.75 -14,0 0,22.802 -5.686a11.75,8.75 -14,0 0,-22.802 5.686ZM-4.946,2.48a10.25,7.25 -14,0 1,19.892 -4.96a10.25,7.25 -14,0 1,-19.892 4.96Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-16.5,-11.5H16.5A3.5,3.5 0,0 1,20 -8V8A3.5,3.5 0,0 1,16.5 11.5H-16.5A3.5,3.5 0,0 1,-20 8V-8A3.5,3.5 0,0 1,-16.5 -11.5Z" />
+    </group>
+</vector>

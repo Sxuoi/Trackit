@@ -1,0 +1,7 @@
+<resources>
+    <style name="Base.Theme.Trackit" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#10141F</item>
+        <item name="android:colorAccent">#D5DDF6</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

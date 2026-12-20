@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Trackit" parent="Base.Theme.Trackit">
+        <item name="android:windowSplashScreenBackground">#18213D</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher</item>
+    </style>
+</resources>
