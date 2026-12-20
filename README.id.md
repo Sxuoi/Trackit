@@ -50,6 +50,7 @@ Biarkan Play Protect tetap aktif. Waspadai juga siapa pun yang mengirim APK dan 
 1. Buka Trackit, ketuk **Buka akses notifikasi**, lalu aktifkan untuk Trackit.
 2. Kalau muncul "Setelan dibatasi": buka **Info aplikasi** Trackit, ketuk menu tiga titik, pilih **Izinkan setelan dibatasi**, lalu coba lagi.
 3. Matikan pengoptimalan baterai untuk Trackit, karena beberapa ponsel menghentikannya di latar belakang.
+4. **Nyalakan notifikasi semua aplikasi bank dan dompet digital yang kamu pakai.** Cek di **Setelan > Aplikasi > (nama aplikasinya) > Notifikasi** di ponselmu, dan juga di pengaturan notifikasi di dalam aplikasinya. Trackit hanya bisa melihat notifikasi yang dikirim aplikasi itu: kalau pembayarannya tidak memunculkan notifikasi, Trackit tidak bisa mencatatnya.
 
 **Android 15 atau lebih baru** menyembunyikan pesan yang mirip kode keamanan, dan kadang transaksi asli ikut tersembunyi. Pesan seperti itu muncul di Tinjau tanpa teksnya. Supaya Trackit bisa membacanya, jalankan perintah ini sekali dari komputer, lalu matikan dan nyalakan lagi akses notifikasinya:
 

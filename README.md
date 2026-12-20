@@ -50,6 +50,7 @@ Please leave Play Protect on. And be careful with anyone who sends you an APK an
 1. Open Trackit and tap **Open notification access**, then turn it on for Trackit.
 2. If Android says "Restricted setting": open **App info** for Trackit, tap the three-dot menu, choose **Allow restricted settings**, and try again.
 3. Turn off battery optimisation for Trackit, or some phones will stop it in the background.
+4. **Turn on notifications for every bank and e-wallet app you pay with.** Check both **Settings > Apps > (the app) > Notifications** on your phone and the notification settings inside the app itself. Trackit only sees what those apps send: if an app shows no notification for a payment, Trackit cannot record it.
 
 **Android 15 or newer** hides messages that look like security codes, and sometimes that includes real transactions. They appear in Review without their text. To let Trackit read them, run this once from a computer, then turn notification access off and on again:
 
