@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer. Older versions use backup_rules.xml. -->
 <data-extraction-rules>
-    <cloud-backup><exclude domain="root" /><exclude domain="database" /><exclude domain="sharedpref" /><exclude domain="file" /></cloud-backup>
-    <device-transfer><exclude domain="root" /><exclude domain="database" /><exclude domain="sharedpref" /><exclude domain="file" /></device-transfer>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="database" path="trackit.db" />
+        <include domain="database" path="trackit.db-wal" />
+        <include domain="sharedpref" path="capture_sources.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="trackit.db" />
+        <include domain="database" path="trackit.db-wal" />
+        <include domain="sharedpref" path="capture_sources.xml" />
+    </device-transfer>
 </data-extraction-rules>

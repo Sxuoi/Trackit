@@ -22,9 +22,13 @@ private val captures = CaptureQueue(captureScope) {
 }
 
 class TransactionListenerService : NotificationListenerService() {
+    // A process that Android 15 or older started for a backup has no TrackitApp. Android ends it afterwards,
+    // and connecting again reads the notifications that are still showing.
+    private val app get() = applicationContext as? TrackitApp
+
     override fun onListenerConnected() {
+        val app = app ?: return
         AndroidCaptureStatus.setConnected(true)
-        val app = applicationContext as TrackitApp
         captures.enqueueSnapshot(
             read = { activeNotifications.orEmpty().filterNotNull().sortedBy { it.postTime } },
             process = { capture(app, it) },
@@ -33,13 +37,13 @@ class TransactionListenerService : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (!acceptsPackage(sbn.packageName ?: return, BuildConfig.DEBUG)) return
-        val app = applicationContext as TrackitApp
+        val app = app ?: return
         captures.enqueue { capture(app, sbn) }
     }
 
     override fun onListenerDisconnected() {
         AndroidCaptureStatus.setConnected(false)
-        (applicationContext as TrackitApp).captureStatus.requestReconnect()
+        app?.captureStatus?.requestReconnect()
     }
 
     override fun onDestroy() {

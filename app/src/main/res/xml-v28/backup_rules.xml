@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 to 11: only when the backup is encrypted with the screen lock. -->
+<full-backup-content>
+    <include domain="database" path="trackit.db" requireFlags="clientSideEncryption" />
+    <include domain="database" path="trackit.db-wal" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="capture_sources.xml" requireFlags="clientSideEncryption" />
+</full-backup-content>

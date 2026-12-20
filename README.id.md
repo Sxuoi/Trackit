@@ -4,7 +4,7 @@
 
 Aplikasi Android yang mencatat pengeluaranmu secara otomatis. Trackit membaca notifikasi yang memang sudah dikirim aplikasi bank dan dompet digitalmu, lalu mencatat nominalnya, toko atau orangnya, dan apakah uangnya masuk atau keluar.
 
-Gratis dan open source. **Tanpa izin internet, tanpa akun, tanpa iklan: datamu tidak bisa keluar dari ponsel.**
+Gratis dan open source. **Tanpa izin internet, tanpa daftar akun, tanpa iklan.** Datamu hanya ada di ponselmu dan, kalau kamu memakai pencadangan Android, di akun Google-mu sendiri dalam bentuk terenkripsi.
 
 ![Trackit: ringkasan sebulan, pengeluaran per platform dan per toko, mode terang dan gelap](docs/screenshots.png)
 
@@ -15,6 +15,7 @@ Gratis dan open source. **Tanpa izin internet, tanpa akun, tanpa iklan: datamu t
 - Tidak menghitung top up dompet digital sebagai pengeluaran, karena itu cuma uangmu yang pindah tempat.
 - Menggabungkan pembayaran yang diumumkan dua aplikasi (misalnya GoPay dan Gojek) supaya dihitung sekali saja.
 - Tidak pernah menebak: notifikasi yang kurang jelas menunggu keputusanmu di **Tinjau**.
+- Mengembalikan catatanmu di ponsel baru lewat pencadangan bawaan Android.
 - Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap.
 
 **Aplikasi yang didukung:** ShopeePay, Shopee, GoPay, Gojek, DANA, OVO, LinkAja, BCA mobile, myBCA, blu, BRImo, Livin' by Mandiri, BNI Mobile Banking, wondr by BNI, BSI Mobile, BYOND by BSI, Bank Jago, Krom Bank, SeaBank, Jenius, dan Allo Bank.
@@ -37,7 +38,7 @@ Kamu bisa memasangnya lewat komputer:
 4. Buka terminal di folder platform-tools dan jalankan perintah ini, sesuaikan dengan lokasi APK-nya.
 
    ```
-   adb install -r Trackit-0.4.1.apk
+   adb install -r Trackit-0.4.2.apk
    ```
 
 5. Matikan lagi debugging USB. Beberapa aplikasi bank tidak mau dibuka selama itu aktif.
@@ -60,6 +61,17 @@ adb shell cmd appops set id.trackit RECEIVE_SENSITIVE_NOTIFICATIONS allow
 
 Unduh APK yang baru, lalu pasang **di atas** versi yang sudah ada dengan cara yang sama seperti pertama kali. Catatan transaksi dan setelanmu tetap ada. Jangan hapus versi lama dulu, karena datanya ikut terhapus. Halaman unduhannya bisa dibuka dari **Setelan > Versi** di aplikasi.
 
+### Cadangan dan ganti ponsel
+
+Android mencadangkan Trackit ke akun Google-mu sendiri kira-kira sekali sehari, saat ponsel sedang tidak dipakai, diisi daya, dan tersambung Wi-Fi. Syaratnya:
+
+- Android 9 atau lebih baru dengan kunci layar. Tanpa kunci layar, cadangannya tidak bisa dienkripsi, jadi Trackit tidak ikut dicadangkan.
+- Pencadangan Android aktif: **Setelan > Google > Pencadangan**, atau cari "cadangan" di setelan.
+
+**Di ponsel baru,** masuk dengan akun Google yang sama saat penyiapan awal, lalu pilih cadangan dari ponsel lamamu. Setelah itu pasang Trackit, dan catatanmu sudah ada di sana. Kalau dipasang ulang di ponsel yang sama, catatannya kembali sendiri.
+
+Hanya cadangan terakhir yang disimpan, jadi transaksi setelahnya tidak ikut. Akses notifikasi juga perlu diaktifkan lagi. Untuk menghentikannya, matikan pencadangan Android; aplikasi lain juga jadi tidak dicadangkan.
+
 ## Privasi
 
 Akses notifikasi Android mencakup semua aplikasi di ponsel, jadi kamu perlu tahu persis apa yang dilakukan Trackit:
@@ -68,7 +80,8 @@ Akses notifikasi Android mencakup semua aplikasi di ponsel, jadi kamu perlu tahu
 - Kode OTP, promo, tagihan, dan pembayaran gagal tidak disimpan.
 - Nomor rekening dan nomor telepon hanya disisakan 4 digit terakhir sebelum disimpan.
 - Aplikasi ini tidak punya izin internet, jadi tidak bisa mengirim apa pun. [Manifest-nya](app/src/main/AndroidManifest.xml) pendek dan bisa kamu cek sendiri.
-- Data tidak ikut cadangan Android. Kalau aplikasinya dihapus, datanya ikut terhapus.
+- Pencadangan Android menyalin transaksimu, teks notifikasi yang tersimpan bersamanya, dan setelanmu ke akun Google-mu sendiri, atau langsung ke ponsel baru. Cadangan online hanya dibuat kalau Android bisa mengenkripsinya dengan kunci layarmu, dan orang lain, termasuk pembuat Trackit, tidak bisa membacanya. Yang disalin tercantum di [aturan ini](app/src/main/res/xml/data_extraction_rules.xml).
+- Kalau aplikasinya dihapus, data di ponsel ikut terhapus.
 
 ## Bantu perbaiki
 

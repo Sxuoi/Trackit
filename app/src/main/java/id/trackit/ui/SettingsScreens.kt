@@ -186,6 +186,11 @@ internal fun SettingsScreen(access: AccessViewModel, onBattery: () -> Unit, onUp
             }
         }
         SectionDivider()
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 20.dp)) {
+            SettingsHeading(stringResource(R.string.backup))
+            SettingsHelp(stringResource(R.string.backup_help))
+        }
+        SectionDivider()
         SettingsAction(
             stringResource(R.string.version, BuildConfig.VERSION_NAME),
             stringResource(R.string.updates_help),

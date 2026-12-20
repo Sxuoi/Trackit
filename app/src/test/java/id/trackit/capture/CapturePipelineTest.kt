@@ -156,4 +156,5 @@ private class RecordingRepository : TransactionRepository {
     override suspend fun deleteTransaction(id: Long) = unexpected()
     override suspend fun resolveReview(reviewId: Long, details: TransactionDetails) = unexpected()
     override suspend fun dismissReview(reviewId: Long) = unexpected()
+    override suspend fun holdingWrites(block: () -> Unit) = unexpected()
 }

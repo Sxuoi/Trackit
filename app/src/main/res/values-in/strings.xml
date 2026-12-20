@@ -79,7 +79,7 @@
     <string name="reviews_done">Semua sudah beres</string>
     <string name="review_count">%1$d menunggu keputusanmu</string>
     <string name="setup_title">Pengeluaranmu tercatat sendiri</string>
-    <string name="private_note">Tanpa akses internet. Semua data tetap di ponsel ini.</string>
+    <string name="private_note">Tanpa akses internet. Datamu hanya ada di ponsel ini dan di cadangan Google milikmu yang terenkripsi.</string>
     <string name="type_label">Jenis</string>
     <string name="platform_most">Paling banyak lewat %1$s</string>
     <string name="platform_only">Semuanya lewat %1$s</string>
@@ -95,6 +95,8 @@
     <plurals name="payee_payments">
         <item quantity="other">%1$d pembayaran</item>
     </plurals>
+    <string name="backup">Cadangan</string>
+    <string name="backup_help">Android menyimpan catatanmu ke akun Google-mu kira-kira sekali sehari, dienkripsi dengan kunci layar. Tanpa kunci layar, tidak ada cadangan. Catatannya kembali saat kamu memasang ulang Trackit atau menyiapkan ponsel baru dari cadangan itu. Bisa dimatikan di setelan pencadangan Android.</string>
     <string name="version">Versi %1$s</string>
     <string name="updates_help">Cek versi terbaru di GitHub. Pasang langsung di atas versi ini supaya catatan transaksimu tetap ada.</string>
     <string name="browser_unavailable">Browser tidak bisa dibuka.</string>

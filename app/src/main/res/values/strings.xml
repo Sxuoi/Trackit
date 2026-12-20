@@ -79,7 +79,7 @@
     <string name="reviews_done">All caught up</string>
     <string name="review_count">%1$d waiting for you</string>
     <string name="setup_title">Your spending, written down for you</string>
-    <string name="private_note">No internet access. Everything stays on this phone.</string>
+    <string name="private_note">No internet access. Your data stays on this phone and in your own encrypted Google backup.</string>
     <string name="type_label">Type</string>
     <string name="platform_most">Most went through %1$s</string>
     <string name="platform_only">Everything went through %1$s</string>
@@ -96,6 +96,8 @@
         <item quantity="one">%1$d payment</item>
         <item quantity="other">%1$d payments</item>
     </plurals>
+    <string name="backup">Backup</string>
+    <string name="backup_help">Android saves your history to your Google account about once a day, encrypted with your screen lock. Without a screen lock there is no backup. Your history comes back when you reinstall Trackit or set up a new phone from that backup. You can turn it off in Android\'s backup settings.</string>
     <string name="version">Version %1$s</string>
     <string name="updates_help">Check GitHub for a newer version. Install it over this one to keep your transactions.</string>
     <string name="browser_unavailable">Couldn’t open the browser.</string>

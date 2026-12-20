@@ -127,6 +127,9 @@ internal class RoomTransactionRepository(
         dao.deleteReview(reviewId)
     }
 
+    // Other writes wait for this transaction, and SQLite moves nothing between its files meanwhile.
+    override suspend fun holdingWrites(block: () -> Unit) = database.withTransaction { block() }
+
     // A row may outlive its seen entry. Restart the retention window when removing it.
     private suspend fun remember(fingerprint: String) {
         val now = System.currentTimeMillis()

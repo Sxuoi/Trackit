@@ -73,6 +73,9 @@ interface TransactionRepository {
     /** Turns a review item into a transaction, returns its id, and removes the item. */
     suspend fun resolveReview(reviewId: Long, details: TransactionDetails): Long
     suspend fun dismissReview(reviewId: Long)
+
+    /** Keeps the stored files unchanged while [block] runs. Writes wait, reads do not. */
+    suspend fun holdingWrites(block: () -> Unit)
 }
 
 /** Which source apps the user wants captured. All are on by default. */
